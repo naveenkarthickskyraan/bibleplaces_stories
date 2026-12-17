@@ -67,6 +67,22 @@ body {
                                 <td>old</td>
                             </tr>
                             <tr>
+                                <td>Page</td>
+                                <td><input type="text" name="page" value="1" /></td>
+                                <td>page</td>
+                                <td>No</td>
+                                <td>Page number, starts from 1 (default 1)</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>Per Page</td>
+                                <td><input type="text" name="per_page" value="10" /></td>
+                                <td>per_page</td>
+                                <td>No</td>
+                                <td>Items per page, max 50 (default 10)</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
                                 <td colspan="6" align="center"><input type="submit" value="Submit" /></td>
                             </tr>
                         </table>

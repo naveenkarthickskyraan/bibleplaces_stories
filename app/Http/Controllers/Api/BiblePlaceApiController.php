@@ -13,7 +13,12 @@ class BiblePlaceApiController extends Controller
         $request->validate([
             'search'    => 'nullable|string|max:100',
             'testament' => 'nullable|in:all,old,new',
+            'page'      => 'nullable|integer|min:1',
+            'per_page'  => 'nullable|integer|min:1|max:50',
         ]);
+
+        $page    = (int) ($request->page ?? 1);
+        $perPage = (int) ($request->per_page ?? 10);
 
         $query = BiblePlace::where('status', 1);
 
@@ -25,11 +30,12 @@ class BiblePlaceApiController extends Controller
             $query->where('title', 'like', '%' . trim($request->search) . '%');
         }
 
-        $places = $query->orderBy('sort_order')->orderBy('id')->get();
+        $paginator = $query->orderBy('sort_order')->orderBy('id')
+                           ->paginate($perPage, ['*'], 'page', $page);
 
         $toList = fn($t) => $t ? array_values(array_filter(array_map('trim', explode("\n", $t)))) : [];
 
-        $data = $places->map(function ($p) use ($toList) {
+        $data = $paginator->getCollection()->map(function ($p) use ($toList) {
             $books = $toList($p->books);
 
             return [
@@ -49,7 +55,14 @@ class BiblePlaceApiController extends Controller
 
         return response()->json([
             'status'  => true,
-            'message' => $data->isEmpty() ? 'No search result found' : 'Bible places fetched successfully',
+            'message' => $paginator->total() === 0 ? 'No search result found' : 'Bible places fetched successfully',
+            'pagination' => [
+                'current_page' => $paginator->currentPage(),
+                'per_page'     => $paginator->perPage(),
+                'total'        => $paginator->total(),
+                'last_page'    => $paginator->lastPage(),
+                'has_more'     => $paginator->hasMorePages(),
+            ],
             'data'    => $data,
         ]);
     }
