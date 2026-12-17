@@ -64,7 +64,7 @@ class BiblePlaceController extends Controller
             'title'             => 'required|string|max:255',
             'short_description' => 'required|string|max:500',
             'testament'         => 'required|in:old,new',
-            // 'image'             => ($imageRequired ? 'required' : 'nullable').'|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image'             => ($imageRequired ? 'required' : 'nullable').'|image|mimes:jpg,jpeg,png,webp|max:2048',
             'overview'          => 'nullable|string',
             'sort_order'        => 'nullable|integer|min:0',
         ]);
